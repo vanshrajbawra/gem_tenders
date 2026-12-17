@@ -1,0 +1,9 @@
+name: Test GeM Access
+on: [workflow_dispatch]
+jobs:
+  test-gem:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check if GeM allows GitHub IP
+        run: |
+          curl -i -m 20 -A "Mozilla/5.0" "https://bidplus.gem.gov.in/all-bids" | head -n 25
